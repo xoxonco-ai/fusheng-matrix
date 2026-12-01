@@ -169,7 +169,7 @@ td.h{color:var(--muted);font-size:12px;letter-spacing:.1em;white-space:nowrap}
 <div class="modal-mask" id="payModal">
   <div class="modal">
     <h3>最後一步，讓合盤更準</h3>
-    <p class="msub">選填，但填了之後 AI 會把它當「鐵證」寫進報告，準確感大幅提升。</p>
+    <p class="msub">選填。填了之後，報告會拿它和兩張命盤的讀法對照；對不上的地方也會照實寫。</p>
     <label>一件你們共同經歷過、印象很深的真實事件（選填）</label>
     <textarea id="payEvidence" placeholder="例：遠距離兩年、為了婚禮籌備大吵過、一起度過其中一方失業的半年、正在猶豫要不要同居…　越具體，報告越準。"></textarea>
     <label style="margin-top:16px">你希望報告說話的力道</label>
@@ -261,7 +261,7 @@ function calcPerson(c){
     const _ZHI=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
     const _di=_ZHI.indexOf(ec.getDayZhi());const _opp=(_di+6)%12;
     const _chong=[];for(let y=Y+14;y<=Y+55;y++){if((((y-4)%12)+12)%12===_opp)_chong.push(y);}
-    out.push(`【關卡年｜可驗證佐證】土星回歸：約西元${_best.year}年（約${_best.age.toFixed(0)}歲）；流年沖日支：${_chong.join('、')}（變動、低谷或重要轉折，抓前後一兩年）`);
+    out.push(`【關卡年｜年份是計算資料，括號內是傳統讀法，不代表實際發生過的事】土星回歸：約西元${_best.year}年（約${_best.age.toFixed(0)}歲）；流年沖日支：${_chong.join('、')}（傳統讀法：變動期，抓前後一兩年）`);
   }catch(e){}
   const sunSi=Math.floor((((planetLon('Sun',utc)%360)+360)%360)/30);
   const moonSi=Math.floor((((planetLon('Moon',utc)%360)+360)%360)/30);

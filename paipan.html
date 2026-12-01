@@ -300,7 +300,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 <div class="modal-mask" id="payModal">
   <div class="modal">
     <h3>最後一步，讓報告更準</h3>
-    <p class="msub">這兩題都可以跳過，但填了之後，AI 會把它們寫進報告當「鐵證」，準確感會大幅提升。</p>
+    <p class="msub">這兩題都可以跳過。填了之後，報告會拿它們和命盤的讀法對照；對不上的地方也會照實寫。</p>
     <label style="display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:.15em;color:var(--gold);margin:14px 0 7px">一件對你影響很深、真實發生過的事（選填）</label>
     <textarea id="payEvidence" placeholder="例：29 歲那年裸辭創業、剛結束一段七年感情、長期失眠、童年父母離異…　越具體，報告越準。"></textarea>
     <label style="display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:.15em;color:var(--gold);margin:16px 0 7px">你希望報告說話的力道</label>
@@ -686,7 +686,7 @@ function chartSummary(c){
   out.push(`【人類圖】類型：${type2}；內在權威：${auth2}；人生角色：${pSun.line}/${dSun.line}；定義中心：${[...dc2].map(x=>_CNM[x]).join('、')}；通道：${defc.map(ch=>ch[0]+'-'+ch[1]).join(' ')}`);
   // 十二宮／大運／流年（chart-extras.js）
   try{ if(window.chartExtras) window.chartExtras({ec,zw:_zwX,birthYear:Y,gender,s2t:_s2t,unknown}).forEach(l=>out.push(l)); }catch(e){}
-  // 關卡年（可驗證佐證）
+  // 關卡年（供本人對照的觀察點）
   try{
     const _natSat=Astronomy.Ecliptic(Astronomy.GeoVector('Saturn',utc,true)).elon;
     let _best=null;
@@ -700,14 +700,14 @@ function chartSummary(c){
       const _dn=[];for(let i=1;i<=7;i++){const _d=_dy[i];const _yy=_d.getStartYear(),_ag=_d.getStartAge();if(_ag>=16&&_ag<=56)_dn.push(_yy+'(約'+_ag+'歲)');}
       if(_dn.length)_dayun='；大運交接(人生階段大轉換)：'+_dn.join('、');
     }catch(e){}
-    out.push(`【關卡年｜可驗證佐證，請寫成「你在西元__年前後…」】土星回歸：約西元${_best.year}年（約${_best.age.toFixed(0)}歲，人生結構性重整／重大抉擇）；流年沖日支(${ec.getDayZhi()}沖${_ZHI[_opp]})：${_chong.join('、')}（變動、低谷或重要轉折，抓前後一兩年）${_dayun}　【請從以上挑 2~3 個最關鍵年份寫進報告】`);
+    out.push(`【關卡年｜年份是計算資料，括號內是傳統讀法，不代表實際發生過的事】土星回歸：約西元${_best.year}年（約${_best.age.toFixed(0)}歲；傳統讀法：結構重整期）；流年沖日支(${ec.getDayZhi()}沖${_ZHI[_opp]})：${_chong.join('、')}（傳統讀法：變動期，抓前後一兩年）${_dayun}　【請從以上挑 2~3 個年份，寫成供本人對照的問句】`);
   }catch(e){}
   // 父母線索
   try{
     const _wx2={甲:'木',乙:'木',丙:'火',丁:'火',戊:'土',己:'土',庚:'金',辛:'金',壬:'水',癸:'水'};
     const _DME=_wx2[ec.getDayGan()];
     const _SHENG={木:'水',火:'木',土:'火',金:'土',水:'金'};const _KE={木:'土',火:'金',土:'水',金:'木',水:'火'};
-    out.push(`【父母線索｜只談關係/性格議題，嚴禁猜姓氏或具體事件】八字：印星(${_SHENG[_DME]}=母)${cnt2[_SHENG[_DME]]||0}個、財星(${_KE[_DME]}=父)${cnt2[_KE[_DME]]||0}個（0=緣薄/滋養缺位，多=影響強/有張力）；紫微父母宮主星：${_fm||'(略)'}　→ 據此推「與父母的關係與議題」當作可被驗證的佐證`);
+    out.push(`【父母線索｜只談關係/性格議題，嚴禁猜姓氏或具體事件】八字：印星(${_SHENG[_DME]}=母)${cnt2[_SHENG[_DME]]||0}個、財星(${_KE[_DME]}=父)${cnt2[_KE[_DME]]||0}個（傳統讀法：0 個常被讀成這條線的滋養較少被感受到，多個常被讀成影響或張力較明顯；這是讀法，不是事實）；紫微父母宮主星：${_fm||'(略)'}　→ 據此寫「與父母之間可能的相處結構」，寫成供本人對照的假設`);
   }catch(e){}
   return out.join('\n');
 }
