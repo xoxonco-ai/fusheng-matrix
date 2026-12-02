@@ -106,7 +106,7 @@
 const sb = supabase.createClient(window.SB_URL, window.SB_KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const VLABEL={script:'劇本版', breakthrough:'破局版', sync:'合盤・同頻版', clash:'合盤・碰撞版', family:'主題・原生家庭版', wealth:'主題・財富版', vocation:'主題・天職版'};
+const VLABEL={script:'劇本版', breakthrough:'破局版', sync:'合盤・同頻版', clash:'合盤・碰撞版', family:'主題・關係版', wealth:'主題・財富版', vocation:'主題・事業版'};
 const SOLO_VERSIONS=['script','breakthrough','family','wealth','vocation'];
 let ME=null, CLIENTS=[], CASES=[];
 const EDGE_URL = window.SB_URL + '/functions/v1/generate-report';

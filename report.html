@@ -209,8 +209,8 @@ function initReading(root){
   // 依個案分組，劇本版 / 破局版 並列
   const byCase={};
   reports.forEach(r=>{ (byCase[r.case_id]=byCase[r.case_id]||{info:r,v:{}}); byCase[r.case_id].v[r.version]=r; });
-  const VL={script:'劇本版',breakthrough:'破局版',sync:'同頻版',clash:'碰撞版',family:'原生家庭版',wealth:'財富版',vocation:'天職版'};
-  const VS={script:'看見你的人生主線',breakthrough:'找出困住你的劇本',sync:'你們怎麼吸引彼此',clash:'你們怎麼互相消耗',family:'你從家裡帶出來的劇本',wealth:'你和錢的關係',vocation:'你最不費力的本事'};
+  const VL={script:'劇本版',breakthrough:'破局版',sync:'同頻版',clash:'碰撞版',family:'關係版',wealth:'財富版',vocation:'事業版'};
+  const VS={script:'看見你的人生主線',breakthrough:'找出困住你的劇本',sync:'你們怎麼吸引彼此',clash:'你們怎麼互相消耗',family:'看懂你在親人、朋友與戀人之間的互動模式',wealth:'你和錢的關係',vocation:'你適合做什麼，以及怎麼把擅長的事變成收入'};
   const THEMES=['family','wealth','vocation'];
   const col=(g,ver)=>{
     const r=g.v[ver];
