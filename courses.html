@@ -16,7 +16,8 @@
 .course-overview a{display:flex;flex-direction:column;gap:4px;padding:clamp(12px,2vw,22px);border:1px solid currentColor;border-radius:8px;line-height:1.45}
 .course-overview a:hover,.course-overview a:focus-visible{background:rgba(201,164,103,.16)}
 .course-overview span,.course-overview small,.course-overview p{font-size:.82rem}
-.course-overview p{grid-column:1/-1;margin:0}
+.course-overview p,.course-overview h2,.course-overview .course-bundle-link{grid-column:1/-1;margin:0}
+#pricing{scroll-margin-top:96px}
 @media(max-width:700px){.course-hero{min-height:auto;row-gap:16px}.course-hero__copy h1{font-size:clamp(28px,8vw,42px)}.course-hero__copy h1 br{display:none}}
 </style>
 </head>
@@ -57,12 +58,14 @@
       <p class="course-hero__intro rv" style="--d:.16s">先看課程內容與費用。課程採錄播，錄好一節，開放一節。報名時間與首發優惠期間另行公布。</p>
       <a class="pill rv" style="--d:.24s" href="#curriculum">展開完整課綱 <i aria-hidden="true">↓</i></a>
     </div>
-    <div class="course-overview" aria-label="四門錄播課程一覽">
-      <a href="#curriculum"><strong>回神</strong><span>入門 · 10 課</span><small>NT$1,680</small></a>
-      <a href="#curriculum"><strong>拆局</strong><span>進階 · 12 週</span><small>NT$3,280</small></a>
-      <a href="#curriculum"><strong>玩家上線 21 天</strong><span>選修 · 21 關</span><small>NT$1,280</small></a>
-      <a href="#curriculum"><strong>醒來</strong><span>進階 · 20 堂</span><small>NT$4,280</small></a>
-      <p>首發價 · 待開放報名</p>
+    <div class="course-overview" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title">錄播課程費用</h2>
+      <a href="#curriculum"><strong>回神</strong><span>入門 · 10 課</span><small>首發價 NT$1,680</small><small>常態價 NT$2,280</small></a>
+      <a href="#curriculum"><strong>拆局</strong><span>進階 · 12 週</span><small>首發價 NT$3,280</small><small>常態價 NT$4,280</small></a>
+      <a href="#curriculum"><strong>玩家上線 21 天</strong><span>選修 · 21 關</span><small>首發價 NT$1,280</small><small>常態價 NT$1,680</small></a>
+      <a href="#curriculum"><strong>醒來</strong><span>進階 · 20 堂</span><small>首發價 NT$4,280</small><small>常態價 NT$5,480</small></a>
+      <a class="course-bundle-link" href="#starter-bundle"><strong>《回神》＋個人解盤</strong><small>首發組合價 NT$2,280</small></a>
+      <p>所有金額皆為新台幣。課程與組合待開放報名。</p>
     </div>
   </section>
 
