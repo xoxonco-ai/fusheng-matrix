@@ -101,7 +101,10 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "server not configured" }), { status: 500, headers });
     }
 
-    const model = Deno.env.get("FUSHENG_MODEL") ?? "claude-sonnet-4-5";
+    const configuredModel = Deno.env.get("FUSHENG_MODEL")?.trim();
+    const retiredSonnet = configuredModel === "claude-sonnet-4-5" ||
+      configuredModel === "claude-sonnet-4-5-20250929";
+    const model = configuredModel && !retiredSonnet ? configuredModel : "claude-sonnet-4-6";
 
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
