@@ -188,6 +188,13 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .reports{position:relative;z-index:2;background:var(--paper);color:var(--dark);border-radius:clamp(24px,3vw,44px) clamp(24px,3vw,44px) 0 0;margin-top:calc(-1 * clamp(24px,3vw,44px));padding:clamp(96px,12vw,180px) var(--gut) clamp(96px,11vw,160px)}
 .reports .label{color:var(--bronze);justify-content:center}
 .reports .label::after{content:"";width:32px;height:1px;background:currentColor;opacity:.7}
+.report-options{margin:clamp(24px,4vw,52px) auto;scroll-margin-top:calc(var(--nav-h) + 20px)}
+.report-options__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:14px 0}
+.report-options__grid article{padding:14px;border:1px solid rgba(27,24,20,.22);border-radius:8px;line-height:1.55}
+.report-options__grid h4{margin:0 0 6px}
+.report-options__grid article p,.report-options__grid small{font-size:.86em}
+.report-options__links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
+.report-options summary{cursor:pointer}
 .reports__head{text-align:center;max-width:46em;margin:0 auto}
 .reports__head .h2{margin-top:28px}
 .reports__head>p:last-child{margin:28px auto 0;max-width:30em;font-size:16.5px;line-height:2.1;color:rgba(27,24,20,.68)}
@@ -420,6 +427,25 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
       <h2 class="h2 rv" id="reports-title" style="--d:.08s">同一張人生底圖，<br>兩種靠近自己的方式。</h2>
       <p class="rv" style="--d:.16s">先理解妳怎麼走到今天，再看下一次可以怎麼不同。兩份報告不是深淺之分，而是妳此刻需要的方向不同。</p>
     </div>
+    <aside class="report-options" id="specialty-reports" aria-labelledby="specialty-reports-title">
+      <h3 id="specialty-reports-title">解盤方案一覽</h3>
+      <p>最近，妳最想理清的是金錢、關係，還是工作方向？</p>
+      <div class="report-options__grid">
+        <article><h4>個人全盤組</h4><strong>目前 NT$888</strong><p>劇本版＋破局版</p><small>規劃常態價 NT$1,280</small></article>
+        <article><h4>單一主題</h4><strong>各 NT$888</strong><p>財富、關係、事業三選一</p></article>
+        <article><h4>三大主題組</h4><strong>規劃價 NT$2,280</strong><p>財富版＋關係版＋事業版</p><small>待開放</small></article>
+        <article><h4>全套解盤組</h4><strong>規劃價 NT$2,980</strong><p>劇本、破局、財富、關係、事業共五份</p><small>待開放</small></article>
+        <article><h4>雙人合盤</h4><strong>NT$1,288</strong><p>用兩人的命盤看互動與磨合</p></article>
+      </div>
+      <p class="report-options__links"><a class="tlink" href="paipan.html">免費四盤總覽 ↗</a> <a class="tlink" href="hepan.html">查看雙人合盤 ↗</a> <a class="tlink" href="courses.html">查看錄播課程 ↗</a></p>
+      <details><summary>財富版、關係版、事業版各看什麼？</summary>
+        <ul>
+          <li><strong>財富版</strong>｜看見妳如何賺錢、用錢，以及反覆出現的金錢模式。</li>
+          <li><strong>關係版</strong>｜從親人、朋友到戀人，看見妳怎麼靠近、表達需要和拿捏界線。</li>
+          <li><strong>事業版</strong>｜看見妳的天賦、適合做什麼，以及做得順手的收入方式。</li>
+        </ul>
+      </details>
+    </aside>
     <div class="reports__grid">
       <article class="report rv">
         <div class="report__num">01</div>
@@ -441,31 +467,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
         <a class="tlink" href="report-preview.html#script-observe">看看破局怎麼讀 <span class="arrow" aria-hidden="true">↗</span></a>
       </article>
     </div>
-    <aside class="reports__cta rv" id="specialty-reports" aria-labelledby="specialty-reports-title">
-      <div>
-        <h3 id="specialty-reports-title">解盤組合與價格</h3>
-        <p>最近，妳最想理清的是金錢、關係，還是工作方向？<br>從妳此刻最在意的問題，選一份解盤開始。</p>
-        <ul>
-          <li><strong>財富版</strong> · 看見妳如何賺錢、用錢，以及反覆出現的金錢模式。</li>
-          <li><strong>關係版</strong> · 從親人、朋友到戀人，看見妳怎麼靠近、表達需要，也怎麼守住自己的界線。</li>
-          <li><strong>事業版</strong> · 看見妳的天賦、適合做什麼，以及做得順手、能長久維持的賺錢模式。</li>
-        </ul>
-        <dl>
-          <dt><strong>個人全盤組｜目前 NT$888，規劃常態價 NT$1,280</strong></dt>
-          <dd>《劇本版》＋《破局版》。先看整體模式，再找一個能開始改變的地方。</dd>
-          <dt><strong>單一主題｜各 NT$888</strong></dt>
-          <dd>財富、關係、事業三選一，依妳的命盤做一份專題解讀。</dd>
-          <dt><strong>三大主題組｜規劃價 NT$2,280</strong></dt>
-          <dd>財富版、關係版、事業版，共三份個人報告。</dd>
-          <dt><strong>全套解盤組｜規劃價 NT$2,980</strong></dt>
-          <dd>劇本、破局、財富、關係、事業，共五份個人報告。</dd>
-          <dt><strong>雙人合盤｜NT$1,288</strong></dt>
-          <dd>用兩人的命盤看互動與磨合。<a class="tlink" href="hepan.html">前往雙人合盤 ↗</a></dd>
-        </dl>
-        <small>組合方案與常態新價待開放，實際金額依結帳頁。</small>
-        <p><a class="tlink" href="courses.html">查看錄播課程 ↗</a></p>
-      </div>
-    </aside>
+
     <div class="reports__cta rv">
       <p>不知道選哪一版也沒關係。<br><span>先從免費的四盤總覽開始。</span></p>
       <a class="pill pill--dark" href="paipan.html">開始我的人生羅盤 <i aria-hidden="true">↗</i></a>
