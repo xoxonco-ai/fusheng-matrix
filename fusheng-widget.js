@@ -11,10 +11,11 @@
 
   var css = ''+
   '#fsw-btn{position:fixed;right:18px;bottom:calc('+(18+lift)+'px + env(safe-area-inset-bottom));z-index:9990;'+
-    'width:54px;height:54px;border-radius:50%;border:1px solid rgba(66,54,38,.3);cursor:pointer;'+
-    'background:#2c251c;color:#f7f2e7;font-family:"Noto Serif TC",serif;font-size:20px;font-weight:600;'+
+    'min-height:50px;padding:0 17px;border-radius:999px;border:1px solid #e7c38a;cursor:pointer;'+
+    'background:#9b3929;color:#fff8ee;font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:700;white-space:nowrap;'+
     'box-shadow:0 4px 18px rgba(44,37,28,.28);transition:.2s}'+
-  '#fsw-btn:hover{background:#a8412f}'+
+  '#fsw-btn:hover{background:#783024}'+
+  '#fsw-btn:focus-visible{outline:3px solid #e7c38a;outline-offset:3px}'+
   '#fsw-panel{position:fixed;right:18px;bottom:calc('+(82+lift)+'px + env(safe-area-inset-bottom));z-index:9991;'+
     'width:min(370px,calc(100vw - 36px));height:min(520px,calc(100vh - '+(120+lift)+'px));display:none;flex-direction:column;'+
     'background:#f4efe5;border:1px solid rgba(66,54,38,.3);box-shadow:0 10px 40px rgba(44,37,28,.3);'+
@@ -47,7 +48,7 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var btn = document.createElement('button');
-  btn.id='fsw-btn'; btn.type='button'; btn.title='跟浮生說說話'; btn.textContent='浮';
+  btn.id='fsw-btn'; btn.type='button'; btn.title='跟浮生說說話'; btn.textContent='浮生陪妳說說話';
   document.body.appendChild(btn);
 
   var panel = document.createElement('div'); panel.id='fsw-panel';
