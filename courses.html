@@ -16,9 +16,46 @@
 .course-overview a{display:flex;flex-direction:column;gap:4px;padding:clamp(12px,2vw,22px);border:1px solid currentColor;border-radius:8px;line-height:1.45}
 .course-overview a:hover,.course-overview a:focus-visible{background:rgba(201,164,103,.16)}
 .course-overview span,.course-overview small,.course-overview p{font-size:.82rem}
-.course-overview p,.course-overview h2,.course-overview .course-bundle-link{grid-column:1/-1;margin:0}
+.course-overview p,.course-overview h2,.course-overview .structure-talk-card{grid-column:1/-1;margin:0}
 #pricing{scroll-margin-top:96px}
 @media(max-width:700px){.course-hero{min-height:auto;row-gap:16px}.course-hero__copy h1{font-size:clamp(28px,8vw,42px)}.course-hero__copy h1 br{display:none}}
+
+.structure-talk {
+  padding: clamp(64px, 10vw, 140px) var(--gut);
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+.structure-talk__content { max-width: 760px; margin-inline: auto; }
+.structure-talk__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.structure-talk__language {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgb(var(--ink) / .35);
+  border-radius: 8px;
+  background: var(--bg);
+  color: rgb(var(--ink));
+  font: inherit;
+  font-size: .9rem;
+}
+.structure-talk__intro { margin-top: 20px; color: rgb(var(--ink) / .84); }
+.structure-talk dl { margin: 24px 0; border-block-start: 1px solid rgb(var(--ink) / .2); }
+.structure-talk dl div {
+  display: grid;
+  grid-template-columns: minmax(0, 8rem) minmax(0, 1fr);
+  gap: 4px 16px;
+  padding-block: 12px;
+  border-block-end: 1px solid rgb(var(--ink) / .2);
+}
+.structure-talk dt { color: rgb(var(--gold)); }
+.structure-talk dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 540px) {
+  .structure-talk dl div { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -64,8 +101,13 @@
       <a href="#curriculum"><strong>拆局</strong><span>進階 · 12 週</span><small>早鳥價 NT$4,880</small><small>原價 NT$6,280</small></a>
       <a href="#curriculum"><strong>玩家上線 21 天</strong><span>選修 · 21 關</span><small>早鳥價 NT$1,280</small><small>原價 NT$1,680</small></a>
       <a href="#curriculum"><strong>醒來</strong><span>進階 · 20 堂</span><small>早鳥價 NT$6,880</small><small>原價 NT$8,880</small></a>
-      <a class="course-bundle-link" href="#starter-bundle"><strong>《回神》＋個人解盤</strong><small>早鳥組合價 NT$2,280</small></a>
-      <p>所有金額皆為新台幣。課程與組合待開放報名。</p>
+      <a class="structure-talk-card" href="#structure-talk" data-talk-region>
+        <strong data-talk-copy="title">人生結構對談</strong>
+        <span data-talk-copy="includes">四盤結構地圖＋2 小時線上一對一諮詢</span>
+        <small data-talk-copy="cardPrice">創始價 NT$2,980</small>
+        <small data-talk-copy="cardCapacity">限 3 位</small>
+      </a>
+      <p data-talk-region data-talk-copy="pricingNote">所有金額皆為新台幣。錄播課程待開放報名；人生結構對談可以用 LINE 預約。</p>
     </div>
   </section>
 
@@ -110,14 +152,32 @@
     <div class="course-list rv" id="course-list"></div>
   </section>
 
-  <section class="course-closing" aria-labelledby="starter-bundle">
-    <h2 id="starter-bundle">個人解盤＋《回神》</h2>
-    <p>早鳥組合價 NT$2,280。包含一款 NT$888 的個人解盤方案，以及《回神》10 課錄播。待開放報名。</p>
+  <section class="structure-talk" id="structure-talk" aria-labelledby="structure-talk-title" data-talk-region>
+    <div class="structure-talk__content">
+      <div class="structure-talk__heading">
+        <h2 class="h2" id="structure-talk-title" data-talk-copy="title">人生結構對談</h2>
+        <select class="structure-talk__language" id="structure-talk-language" aria-label="對談資訊語言 / Consultation information language" hidden>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+          <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </div>
+      <p class="structure-talk__intro" data-talk-copy="intro">我會先用妳的出生資料，把八字、紫微斗數、西洋占星和人類圖整理成一張四盤結構地圖，再用 2 小時陪妳一起看懂它，對照妳現在的生活。</p>
+      <dl>
+        <div><dt data-talk-copy="includesLabel">包含</dt><dd data-talk-copy="includes">四盤結構地圖＋2 小時線上一對一諮詢</dd></div>
+        <div><dt data-talk-copy="priceLabel">創始價</dt><dd>NT$2,980</dd></div>
+        <div><dt data-talk-copy="capacityLabel">名額</dt><dd data-talk-copy="capacity">這一輪只開 3 位。每一份地圖我都親自看盤、親自準備，時間有限，所以一次只能陪 3 個人。</dd></div>
+        <div><dt data-talk-copy="intakeLabel">報名需要</dt><dd data-talk-copy="intake">出生年月日、出生時間、出生地。出生時間一定要附上，四盤才看得完整。</dd></div>
+        <div><dt data-talk-copy="paymentLabel">付款</dt><dd>LINE Pay</dd></div>
+        <div><dt data-talk-copy="refundLabel">改期與退款</dt><dd data-talk-copy="refund">對談前 72 小時以前取消，全額退款；72 小時內取消，退一半；對談當天取消不退款，但可以改期一次。</dd></div>
+      </dl>
+      <a class="pill" href="https://line.me/R/ti/p/@767qpeok" target="_blank" rel="noopener"><span data-talk-copy="booking">用 LINE 預約對談</span> <i aria-hidden="true">↗</i></a>
+    </div>
   </section>
 
   <section class="course-closing" aria-label="課程合購方案">
     <h2>合購方案</h2>
-    <p>入門組《回神》＋《拆局》NT$5,480。進階組《回神》＋《拆局》＋《玩家上線 21 天》NT$6,480。全套四門 NT$11,880，早鳥限時 NT$9,880。待開放報名。</p>
+    <p>入門組《回神》＋《拆局》NT$5,480。進階組《回神》＋《拆局》＋《玩家上線 21 天》NT$6,480。全套四門 NT$11,880，早鳥價 NT$9,880。待開放報名。</p>
   </section>
 
   <section class="course-closing" aria-label="錄播課程學習方式">
@@ -143,6 +203,62 @@
 </footer>
 
 <script src="courses.js"></script>
+<script type="module">
+  const language = document.getElementById('structure-talk-language');
+  const regions = document.querySelectorAll('[data-talk-region]');
+  const copyNodes = [...document.querySelectorAll('[data-talk-copy]')].map(node => ({
+    node,
+    key: node.dataset.talkCopy,
+    original: node.textContent
+  }));
+  const translations = {
+    'zh-Hans': {
+      title: '人生结构对谈',
+      includes: '四盘结构地图＋2 小时线上一对一咨询',
+      cardPrice: '创始价 NT$2,980',
+      cardCapacity: '限 3 位',
+      pricingNote: '所有金额均为新台币。录播课程待开放报名；人生结构对谈可以通过 LINE 预约。',
+      intro: '我会先用你的出生资料，把八字、紫微斗数、西洋占星和人类图整理成一张四盘结构地图，再用 2 小时陪你一起看懂它，对照你现在的生活。',
+      includesLabel: '包含',
+      priceLabel: '创始价',
+      capacityLabel: '名额',
+      capacity: '这一轮只开放 3 位。每一份地图我都亲自看盘、亲自准备，时间有限，所以一次只能陪 3 个人。',
+      intakeLabel: '报名需要',
+      intake: '出生年月日、出生时间、出生地。出生时间一定要附上，四盘才看得完整。',
+      paymentLabel: '付款',
+      refundLabel: '改期与退款',
+      refund: '对谈前 72 小时以前取消，全额退款；72 小时内取消，退一半；对谈当天取消不退款，但可以改期一次。',
+      booking: '用 LINE 预约对谈'
+    },
+    en: {
+      title: 'Life Structure Consultation',
+      includes: 'A four-chart map and a two-hour one-to-one online consultation',
+      cardPrice: 'Founding price NT$2,980',
+      cardCapacity: '3 places',
+      pricingNote: 'All prices are in New Taiwan dollars. Recorded courses will open for registration later. You can book a Life Structure Consultation on LINE.',
+      intro: 'I’ll use your birth details to bring BaZi, Zi Wei Dou Shu, Western astrology, and Human Design together in a single map. We’ll spend two hours reading it together and relating it to your life now.',
+      includesLabel: 'What’s included',
+      priceLabel: 'Founding price',
+      capacityLabel: 'Availability',
+      capacity: 'I’m opening three places this round. I read each chart and prepare each map personally, so I can work with three people at a time.',
+      intakeLabel: 'What to provide',
+      intake: 'Please provide your birth date, birth time, and birthplace. Your birth time is required to complete all four charts.',
+      paymentLabel: 'Payment',
+      refundLabel: 'Rescheduling and refunds',
+      refund: 'Cancel at least 72 hours before the session for a full refund. Cancellations within 72 hours receive a 50% refund. Same-day cancellations are nonrefundable, but you may reschedule once.',
+      booking: 'Book a consultation on LINE'
+    }
+  };
+
+  language.addEventListener('change', () => {
+    const selected = language.value;
+    for (const region of regions) region.lang = selected;
+    for (const {node, key, original} of copyNodes) {
+      node.textContent = translations[selected]?.[key] ?? original;
+    }
+  });
+  language.hidden = false;
+</script>
 <script src="fusheng-widget.js" defer></script>
 </body>
 </html>
