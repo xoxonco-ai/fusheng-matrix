@@ -2,7 +2,7 @@
 <html lang="zh-Hant" class="lt-app">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>浮生矩陣｜免費排盤</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@ input:focus,select:focus{border-color:var(--gold)}
 .runbtn{width:100%;margin-top:30px;padding:16px;cursor:pointer;font-family:var(--serif);font-size:17px;letter-spacing:.1em;font-weight:600;color:#f4efe4;background:var(--cinnabar);border:none;border-radius:0;transition:all .35s}
 .runbtn:hover{background:var(--cinnabar-deep)}
 .runbtn:disabled{opacity:.5;cursor:wait}
-#results{margin-top:44px;display:none}
+#results{margin-top:44px}
 .sys-block{border:0;border-radius:0;background:var(--ink-600);padding:34px 30px;margin-bottom:26px;position:relative;overflow:hidden}
 .sys-block{box-shadow:inset 3px 0 0 var(--ochre)}
 .sys-head{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;flex-wrap:wrap}
@@ -192,12 +192,58 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 @media(max-width:760px){main{padding:16px 20px 36px}.topbar{margin-bottom:22px;gap:8px;padding-bottom:12px}.brandmark{font-size:22px}.topbar .langbar{gap:0}.langbar button{min-height:44px;padding:6px 9px;border:0}.topbar>a{width:100%;font-size:12px}.hero{display:block;padding:0 0 20px}.hero h1{font-size:34px;padding:0}.hero p{font-size:15px;margin-top:8px}.hero .sysline{font-size:13px;margin:6px 0 0}.card{padding:20px 0 0}.grid2{gap:16px}.time-guidance{display:block;margin-top:-4px}.time-guidance .hint{margin-top:0}.sys-block{padding:26px 0}.kv{gap:9px 12px}.preview-notice{margin-top:24px}}
 @media(max-width:420px){.grid2{grid-template-columns:1fr}.field:has(#name),.field:has(#gender){grid-column:auto}.card .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.field:has(#date),.field:has(#time),.field:has(#city){grid-column:1/-1}}
 
+.line-followup {
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: #101b15;
+}
+.line-followup h3 { color: var(--gold-bright); font-size: 18px; }
+.line-followup p { margin: 4px 0 12px; color: var(--muted); font: 14px/1.8 var(--sans); }
+.line-followup a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  color: var(--gold-bright);
+  font: 500 14px/1.5 var(--sans);
+  text-decoration: none;
+}
+.line-followup a:hover, .line-followup a:focus-visible { background: rgba(201,164,103,.12); }
+
 @media (max-width: 760px) {
-  /* Keep the chat launcher in the page flow so it cannot cover form controls. */
+  main {
+    padding-top: calc(16px + env(safe-area-inset-top, 0px));
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+}
+@media (width < 1100px) {
+  body.compass-page {
+    /* The shared dock already sits 14px above the bottom safe area. */
+    --paipan-chat-bottom: calc(var(--paipan-dock-height, 56px) + 14px + 16px + env(safe-area-inset-bottom, 0px));
+    --paipan-chat-top-inset: calc(var(--paipan-chat-bottom) + var(--paipan-chat-height, 54px));
+  }
   body > #fsw-btn {
     position: static;
     display: block;
     margin: 0 20px 16px auto;
+  }
+  html.lt-app body.compass-page:has(#results:not([hidden])) {
+    padding-bottom: calc(var(--paipan-chat-top-inset) + 16px) !important;
+  }
+  body.chat-clear-of-form:has(#results:not([hidden])) > #fsw-btn {
+    position: fixed;
+    bottom: var(--paipan-chat-bottom);
+    right: calc(18px + env(safe-area-inset-right, 0px));
+    margin: 0;
+  }
+  body.chat-clear-of-form:has(#results:not([hidden])) > #fsw-panel {
+    bottom: calc(var(--paipan-chat-top-inset) + 12px);
+    right: calc(18px + env(safe-area-inset-right, 0px));
+    max-height: calc(100dvh - var(--paipan-chat-top-inset) - env(safe-area-inset-top, 0px) - 28px);
   }
 }
 </style>
@@ -238,7 +284,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
     <p class="err" id="err"></p>
     <p class="loading" id="loading" data-i18n="loading">星盤推算中…</p>
   </div>
-  <div id="results">
+  <div id="results" hidden>
     <header class="results-intro"><p>人生羅盤 ／ 四系統總覽</p><h2>這份底圖，怎麼讀？</h2><p>先讀每一區的核心資料，不需要一次弄懂所有術語。想知道細節時，再展開完整資料；這裡呈現的是排盤結果，不是妳的人生定論。</p><ol class="reading-guide"><li>先看日主、命宮主星、日月升與類型／權威。</li><li>遇到不熟悉的名稱，先記下來，不急著貼標籤。</li><li>帶著想了解的問題，再決定是否深入閱讀報告。</li></ol></header>
     <nav class="results-nav" aria-label="四系統閱讀目錄">
       <button type="button" onclick="document.getElementById('result-bazi').scrollIntoView({block:'start'})">八字</button>
@@ -280,6 +326,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
       <div class="sys-head"><span class="num">伍</span><h2>千字精華報告</h2><span class="en">YOUR READING</span></div>
       <div class="qianzi-body" id="qianzi-content"></div>
     </div>
+
+    <section class="line-followup" aria-labelledby="line-followup-title">
+      <h3 id="line-followup-title" data-i18n="line_followup_title">讀完有想說的話嗎？</h3>
+      <p data-i18n="line_followup_body">加浮生矩陣的 LINE，傳「回來」兩個字，我會親自回妳。</p>
+      <a href="https://line.me/R/ti/p/@767qpeok" target="_blank" rel="noopener" data-i18n="line_followup_link">加 LINE，傳「回來」</a>
+    </section>
 
     <div class="cta-final">
       <h3>解鎖你的完整「萬字報告」</h3>
@@ -346,6 +398,7 @@ const DICT={
    sun:'太陽星座',moon:'月亮星座',asc:'上升 ASC',mc:'天頂 MC',core:'核心自我',emo:'情緒內在',outer:'外顯人格',career:'事業方向',houses_h:'行星宮位（整宮制）',aspects_h:'主要相位',balance_h:'元素 / 性質分布',retro:'逆',
    authority:'內在權威',profile:'人生角色',definition:'定義',cross:'輪迴交叉',strategy:'策略',notself:'非自己主題',signature:'人生印記',planet:'行星',personality:'個性',design:'設計',center:'中心',defined:'已定義',open:'開放',nochannel:'無完整通道（反映者特質）',
    cav_bazi:'時柱需要出生時辰，目前未計入',cav_ziwei:'紫微命宮會隨時辰整盤位移，此為中午暫定盤',cav_astro:'上升、天頂與月亮高度依賴時間，請以太陽星座為主',cav_hd:'人類圖類型與角色可能因時辰改變，此為中午推算',
+   line_followup_title:'讀完有想說的話嗎？',line_followup_body:'加浮生矩陣的 LINE，傳「回來」兩個字，我會親自回妳。',line_followup_link:'加 LINE，傳「回來」',
    need_date:'請填寫出生日期',need_time:'請填寫出生時間，或勾選「我不確定出生時間」',need_manual:'手動格式：經度,緯度,時區，例 121.5,25.0,8',err_calc:'計算發生錯誤：'},
  cn:{brand:'浮生矩阵',back:'← 回首页',title:'你的人生罗盘',hero_sub:'输入出生资料，免费看四盘总览',hero_sys:'八字 · 紫微斗数 · 西洋占星 · 人类图',f_name:'姓名 / 昵称',f_gender:'性别',g_female:'女',g_male:'男',f_date:'出生日期（公历）',f_time:'出生时间',unknown_label:'我不确定出生时间',time_hint:'勾选后将以中午推算；时辰相关结果仅供参考',f_city:'出生地',manual_label:'经度 , 纬度 , 时区',run_btn:'开始排盘',loading:'星盘推算中…',t_bazi:'八字命理',t_ziwei:'紫微斗数',t_astro:'西洋占星',t_hd:'人类图',hd_gates_h:'13 启动点（个性 / 设计）',hd_centers_h:'九大能量中心',hd_channels_h:'已定义通道',cta_h:'这只是你的命盘总览',cta_p:'完整的浮生矩阵报告约一万字，采预约制，由我一对一为你深入讲解。',cta_btn:'预约完整讲解 →',disc:'本页由开源天文／历法引擎于你的浏览器即时计算，资料不经服务器。命理内容仅供自我探索参考。',
    warn:'⚠ 你未提供确切出生时间，本盘以中午 12:00 推算。八字时柱、紫微命宫、上升星座与人类图类型都会随时辰改变，以下时辰相关内容仅供参考。',
@@ -354,6 +407,7 @@ const DICT={
    sun:'太阳星座',moon:'月亮星座',asc:'上升 ASC',mc:'天顶 MC',core:'核心自我',emo:'情绪内在',outer:'外显人格',career:'事业方向',houses_h:'行星宫位（整宫制）',aspects_h:'主要相位',balance_h:'元素 / 性质分布',retro:'逆',
    authority:'内在权威',profile:'人生角色',definition:'定义',cross:'轮回交叉',strategy:'策略',notself:'非自己主题',signature:'人生印记',planet:'行星',personality:'个性',design:'设计',center:'中心',defined:'已定义',open:'开放',nochannel:'无完整通道（反映者特质）',
    cav_bazi:'时柱需要出生时辰，目前未计入',cav_ziwei:'紫微命宫会随时辰整盘位移，此为中午暂定盘',cav_astro:'上升、天顶与月亮高度依赖时间，请以太阳星座为主',cav_hd:'人类图类型与角色可能因时辰改变，此为中午推算',
+   line_followup_title:'读完有想说的话吗？',line_followup_body:'加浮生矩阵的 LINE，发「回來」两个字，我会亲自回你。',line_followup_link:'加 LINE，发「回來」',
    need_date:'请填写出生日期',need_time:'请填写出生时间，或勾选「我不确定出生时间」',need_manual:'手动格式：经度,纬度,时区，例 121.5,25.0,8',err_calc:'计算发生错误：'},
  en:{brand:'Fusheng Matrix',back:'← Home',title:'Your Life Compass',hero_sub:'Enter your birth data for a free four-system overview',hero_sys:'BaZi · Zi Wei · Astrology · Human Design',f_name:'Name',f_gender:'Gender',g_female:'Female',g_male:'Male',f_date:'Birth date (Gregorian)',f_time:'Birth time',unknown_label:'I am not sure of my birth time',time_hint:'If checked, noon is used; time-sensitive results are indicative only',f_city:'Birthplace',manual_label:'Longitude , Latitude , Timezone',run_btn:'Generate Chart',loading:'Calculating…',t_bazi:'BaZi (Four Pillars)',t_ziwei:'Zi Wei Dou Shu',t_astro:'Western Astrology',t_hd:'Human Design',hd_gates_h:'13 Activations (Personality / Design)',hd_centers_h:'Nine Centers',hd_channels_h:'Defined Channels',cta_h:'This is only your chart overview',cta_p:'The full Fusheng Matrix report is ~10,000 words, by appointment, walked through one-on-one.',cta_btn:'Book the full reading →',disc:'Calculated live in your browser by open-source astronomy/calendar engines; no data leaves your device. For self-exploration only.',
    warn:'⚠ No exact birth time given; noon 12:00 is assumed. The BaZi hour pillar, Zi Wei life palace, Ascendant and Human Design type all shift with time — treat time-sensitive items below as indicative.',
@@ -362,6 +416,7 @@ const DICT={
    sun:'Sun Sign',moon:'Moon Sign',asc:'Ascendant',mc:'Midheaven',core:'core self',emo:'inner emotion',outer:'outer persona',career:'vocation',houses_h:'Planets in Houses (Whole Sign)',aspects_h:'Major Aspects',balance_h:'Element / Modality Balance',retro:'R',
    authority:'Inner Authority',profile:'Profile',definition:'Definition',cross:'Incarnation Cross',strategy:'Strategy',notself:'Not-Self Theme',signature:'Signature',planet:'Planet',personality:'Personality',design:'Design',center:'Center',defined:'defined',open:'open',nochannel:'No complete channel (Reflector trait)',
    cav_bazi:'The hour pillar needs a birth time and is omitted',cav_ziwei:'The Zi Wei life palace shifts with time; provisional noon chart',cav_astro:'Ascendant, MC and Moon depend heavily on time — rely on the Sun sign',cav_hd:'Human Design type/profile may change with time; noon estimate',
+   line_followup_title:'Anything you’d like to say after reading?',line_followup_body:'Add Fusheng Matrix on LINE and send “回來”. I’ll reply to you personally.',line_followup_link:'Add us on LINE and send “回來”',
    need_date:'Please enter a birth date',need_time:'Please enter a birth time, or tick “I am not sure of my birth time”',need_manual:'Format: lon,lat,tz e.g. 121.5,25.0,8',err_calc:'Calculation error: '}
 };
 const T=k=>{const d=DICT[LANG];return (d&&d[k]!=null)?d[k]:DICT.tw[k]};
@@ -472,7 +527,25 @@ document.getElementById('run').addEventListener('click',()=>{
     let lon,lat,tz;const c=CITIES[document.getElementById('city').value];
     if(c[1]==='manual'){const p=document.getElementById('manual').value.split(',').map(s=>parseFloat(s.trim()));if(p.length<3||p.some(isNaN))throw new Error(T('need_manual'));[lon,lat,tz]=p}else{lon=c[1];lat=c[2];tz=c[3]}
     btn.disabled=true;load.style.display='block';
-    setTimeout(()=>{try{last=[name,gender,Y,M,D,h,mi,lon,lat,tz,unknown];compute(...last);CUR_BIRTH={name:name||'我的命盤',gender,birth_date:dv,birth_time:unknown?null:tv,birth_place:(c[1]==='manual'?'手動輸入':c[0]),lon,lat,tz,unknown_time:unknown};load.style.display='none';btn.disabled=false;saveLead(leadEmail,{name:name||null,birth_date:dv},'paipan');document.getElementById('results').style.display='block';document.getElementById('results').scrollIntoView({behavior:'smooth'})}catch(e){load.style.display='none';btn.disabled=false;err.textContent=T('err_calc')+e.message;err.style.display='block';console.error(e)}},60);
+    setTimeout(()=>{
+      try {
+        last=[name,gender,Y,M,D,h,mi,lon,lat,tz,unknown];
+        compute(...last);
+        CUR_BIRTH={name:name||'我的命盤',gender,birth_date:dv,birth_time:unknown?null:tv,birth_place:(c[1]==='manual'?'手動輸入':c[0]),lon,lat,tz,unknown_time:unknown};
+        load.style.display='none';
+        btn.disabled=false;
+        saveLead(leadEmail,{name:name||null,birth_date:dv},'paipan');
+        const results=document.getElementById('results');
+        results.hidden=false;
+        results.scrollIntoView({behavior:'smooth'});
+      } catch(e) {
+        load.style.display='none';
+        btn.disabled=false;
+        err.textContent=T('err_calc')+e.message;
+        err.style.display='block';
+        console.error(e);
+      }
+    },60);
   }catch(e){err.textContent=e.message;err.style.display='block'}
 });
 
@@ -855,5 +928,28 @@ buildCity();applyStatic();
   </div>
 </nav>
 <script src="fusheng-widget.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const dock = document.querySelector('.tabbar');
+  const launcher = document.getElementById('fsw-btn');
+  const form = document.getElementById('run').closest('.card');
+  if (!launcher) return;
+
+  const updateDockSpacing = () => {
+    document.body.style.setProperty('--paipan-dock-height', dock.getBoundingClientRect().height + 'px');
+    document.body.style.setProperty('--paipan-chat-height', launcher.getBoundingClientRect().height + 'px');
+  };
+  const dockResize = new ResizeObserver(updateDockSpacing);
+  dockResize.observe(dock);
+  dockResize.observe(launcher);
+  updateDockSpacing();
+
+  // Keep the form controls reachable if a reader scrolls back up to edit their inputs.
+  const formVisibility = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('chat-clear-of-form', !entry.isIntersecting);
+  });
+  formVisibility.observe(form);
+});
+</script>
 </body>
 </html>
