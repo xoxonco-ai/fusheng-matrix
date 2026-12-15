@@ -193,6 +193,10 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 @media(max-width:420px){.grid2{grid-template-columns:1fr}.field:has(#name),.field:has(#gender){grid-column:auto}.card .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.field:has(#date),.field:has(#time),.field:has(#city){grid-column:1/-1}}
 
 .line-followup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 156px;
+  align-items: center;
+  gap: clamp(16px, 4vw, 36px);
   padding: clamp(16px, 3vw, 24px);
   border: 1px solid var(--rule);
   border-radius: 16px;
@@ -212,7 +216,17 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
   text-decoration: none;
 }
 .line-followup a:hover, .line-followup a:focus-visible { background: rgba(201,164,103,.12); }
+.line-followup__qr {
+  display: block;
+  width: 100%;
+  max-width: 176px;
+  height: auto;
+  background: #fff;
+}
 
+@media (max-width: 480px) {
+  .line-followup { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 760px) {
   main {
     padding-top: calc(16px + env(safe-area-inset-top, 0px));
@@ -328,9 +342,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
     </div>
 
     <section class="line-followup" aria-labelledby="line-followup-title">
-      <h3 id="line-followup-title" data-i18n="line_followup_title">讀完有想說的話嗎？</h3>
-      <p data-i18n="line_followup_body">加浮生矩陣的 LINE，傳「回來」兩個字，我會親自回妳。</p>
-      <a href="https://line.me/R/ti/p/@767qpeok" target="_blank" rel="noopener" data-i18n="line_followup_link">加 LINE，傳「回來」</a>
+      <div>
+        <h3 id="line-followup-title" data-i18n="line_followup_title">讀完有想說的話嗎？</h3>
+        <p data-i18n="line_followup_body">加浮生矩陣的 LINE，傳「回來」兩個字，我會親自回妳。</p>
+        <a href="https://line.me/R/ti/p/@767qpeok" target="_blank" rel="noopener" data-i18n="line_followup_link">加 LINE，傳「回來」</a>
+      </div>
+      <img class="line-followup__qr" src="assets/line-official-qr.jpg" alt="LINE @767qpeok QR Code" width="540" height="540" loading="lazy" decoding="async">
     </section>
 
     <div class="cta-final">
