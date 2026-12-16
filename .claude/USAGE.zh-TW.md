@@ -136,6 +136,28 @@ claude                     # 啟動
 
 ## 五、實用元件（不是示範，是真的能用）
 
+### 新增的外部技能（2026-12）
+
+三個 MIT 授權的開源技能包，共 21 個技能：
+
+| 來源 | 技能 | 什麼時候用 |
+|---|---|---|
+| `obsidianmd/obsidian-skills` | `obsidian-markdown`、`obsidian-bases`、`json-canvas`、`obsidian-cli`、`obsidian-headless`、`defuddle`、`knap` | 整理 `vault/` 筆記：wikilink、callout、`.base` 資料庫視圖、`.canvas` 心智圖 |
+| `cathrynlavery/diagram-design` | `diagram-design` | 畫報告或課程用的圖：流程、時間線、雷達、金字塔、象限等 54 種，輸出單檔 HTML+SVG |
+| `kangarooking/1000-true-fans-skill` | `v01-4-degree-fan-model` ～ `v13-long-termism-framework` | 個人品牌、內容 6-3-1、鐵粉、社群、課程三層產品、定價 |
+
+```
+/diagram-design 把命盤的五行比例畫成雷達圖
+/obsidian-markdown 把 vault/inbox 的筆記整理成 wiki 格式
+/v12-product-three-tier 檢查四門課的引流／利潤／溢價分層
+```
+
+- 前兩包用 `npx skills add <repo> --skill '*' -a claude-code -y` 安裝，已記錄在 `skills-lock.json`。
+- `1000-true-fans-skill` 原作者沒有照 `SKILL.md` 格式打包（CLI 會回報 `No valid skills found`），
+  所以是手動把 `skills/vXX-*.md` 轉成 `.claude/skills/vXX-*/SKILL.md`，並把 `name:` 改成跟資料夾同名。
+  它**不在** lock 檔裡，要更新時得手動重新轉換。內容是簡體中文。
+- `defuddle`、`knap`、`obsidian-cli`、`obsidian-headless` 需要另外安裝對應的 CLI 才能用。
+
 ### 瀏覽器自動化 `agent-browser`
 
 ```
